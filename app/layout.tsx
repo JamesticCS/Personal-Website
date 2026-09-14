@@ -1,69 +1,57 @@
 import '@/app/globals.css'
-import '@/app/styles/code-theme.css'
-import '@/app/styles/blog-styles.css'
-import '@/app/styles/math-styles.css'
-import '@/app/styles/responsive-large.css'
-import 'prismjs/themes/prism-tomorrow.css'
 import 'katex/dist/katex.min.css'
 import type { ReactNode } from 'react'
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
-import Navbar from '@/components/Navbar'
+import { Source_Serif_4 } from 'next/font/google'
 import Footer from '@/components/Footer'
+import { profile } from '@/content/profile'
 
-const inter = Inter({ subsets: ['latin'] })
+const serif = Source_Serif_4({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-serif',
+})
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 5,
-  userScalable: true,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fcfcfa' },
+    { media: '(prefers-color-scheme: dark)', color: '#17191d' },
+  ],
 }
 
+const description = profile.tagline
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://jessehines.ca'),
-  title: 'Jesse Hines | Mathematics & Software Development',
-  description: 'Mathematics student at the University of Waterloo and software developer with a focus on mathematics and problem-solving',
-  keywords: ['Mathematics', 'Software Development', 'University of Waterloo', 'Jesse Hines', 'Programming', 'Web Development'],
-  authors: [{ name: 'Jesse Hines' }],
-  creator: 'Jesse Hines',
-  publisher: 'Jesse Hines',
+  metadataBase: new URL('https://www.jessehines.ca'),
+  title: {
+    default: profile.name,
+    template: `%s | ${profile.name}`,
+  },
+  description,
+  authors: [{ name: profile.name }],
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    title: 'Jesse Hines | Mathematics & Software Development',
-    description: 'Mathematics student at the University of Waterloo and software developer with a focus on mathematics and problem-solving',
-    siteName: 'Jesse Hines',
-    images: [
-      {
-        url: '/profile/profile.png',
-        width: 1200,
-        height: 630,
-        alt: 'Jesse Hines',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Jesse Hines | Mathematics & Software Development',
-    description: 'Mathematics student at the University of Waterloo and software developer with a focus on mathematics and problem-solving',
-    creator: '@JesseSR_',
-    images: ['/profile/profile.png'],
+    locale: 'en_CA',
+    title: profile.name,
+    description,
+    siteName: profile.name,
   },
   icons: {
-    icon: [
-      { url: '/favicon.svg' },
-    ],
+    icon: [{ url: '/favicon.svg' }],
   },
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${inter.className} flex min-h-screen flex-col`}>
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+    <html lang="en" className={serif.variable}>
+      <body className="font-serif">
+        <div className="mx-auto flex min-h-dvh max-w-page flex-col px-5 py-12 sm:px-6 sm:py-16">
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </div>
       </body>
     </html>
   )
