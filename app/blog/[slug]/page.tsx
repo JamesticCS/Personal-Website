@@ -2,8 +2,6 @@ import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import type { Metadata } from 'next'
 import type { ComponentType } from 'react'
-import PrismSetup from './PrismSetup'
-import 'katex/dist/katex.min.css'
 
 const BLOG_DIR = path.join(process.cwd(), 'content', 'blog')
 
@@ -61,15 +59,14 @@ export default async function BlogPostPage({ params }: Props) {
   const { default: MDXContent, frontmatter } = await getPostModule(slug)
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-10">
-      <PrismSetup />
-      <div className="mb-10">
-        <h1 className="text-4xl font-bold text-white">{frontmatter.title}</h1>
-        <p className="text-gray-400 text-sm mt-2">{frontmatter.date}</p>
-      </div>
-      <article className="prose prose-invert max-w-none">
+    <article>
+      <header className="mb-8">
+        <h1 className="text-3xl font-semibold">{frontmatter.title}</h1>
+        <p className="mt-1 text-muted">{frontmatter.date}</p>
+      </header>
+      <div className="prose max-w-none">
         <MDXContent />
-      </article>
-    </div>
+      </div>
+    </article>
   )
 }
