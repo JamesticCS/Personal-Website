@@ -1,26 +1,51 @@
-// Updated: May 10, 2025
-export const projects = [
+// Updated: Sept. 16, 2026
+
+export type Project = {
+  title: string
+  date: string
+  tools: string
+  description: string
+  githubUrl: string
+  demoUrl?: string
+}
+
+export type OtherProject = {
+  title: string
+  summary: string
+  githubUrl: string
+  liveUrl?: string
+}
+
+// Main projects, shown in full.
+export const projects: Project[] = [
   {
-    title: 'WatPlan',
-    description: 'A comprehensive degree planning tool for University of Waterloo students that helps track academic progress, explore course options, and ensure all degree requirements are met.',
-    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Prisma', 'PostgreSQL'],
-    image: '/projects/watplan.png',
-    githubUrl: 'https://github.com/JamesticCS/WatPlan',
-    liveUrl: 'https://watplan.app',
+    title: 'Neural Operators vs. Classical PDE Solvers',
+    date: 'Sept. 2026',
+    tools: 'C++, Python (PyTorch), WebAssembly',
+    description:
+      'Benchmarked neural operators (FNO, DeepONet, U-Net, written from scratch in PyTorch) against validated C++ solvers on 11 PDEs, from diffusion to shocks and chaos. Found the classical solvers usually win at matched accuracy; built an ensemble-based error indicator that flags unreliable predictions and routes them to a solver.',
+    githubUrl: 'https://github.com/JamesticCS/neural-operators-vs-pde-solvers',
+    demoUrl: 'https://jamesticcs.github.io/neural-operators-vs-pde-solvers/',
   },
+]
+
+// Smaller projects, one line each.
+export const otherProjects: OtherProject[] = [
   {
     title: 'Physicle',
-    description: 'A daily physics-themed word puzzle game inspired by Wordle. Players decode 5 physics equations to reveal letters that form a 5-letter word.',
-    tech: ['HTML', 'CSS', 'JavaScript', 'KaTeX'],
-    image: '/projects/physicle-new.png',
+    summary: 'A daily physics word puzzle inspired by Wordle',
     githubUrl: 'https://github.com/JamesticCS/Physicle',
     liveUrl: 'https://physicle.ca/',
   },
   {
     title: 'ION-Bus Connect',
-    description: 'An interactive visualization tool that analyzes transfer opportunities between ION light rail and bus routes in Waterloo Region during peak hours.',
-    tech: ['Python', 'GTFS', 'JavaScript', 'HTML', 'GeoPandas'],
-    image: '/projects/ion-bus-connect.png',
+    summary: 'Visualization of ION light rail–bus transfers in Waterloo Region',
     githubUrl: 'https://github.com/JamesticCS/ion-bus-connect',
-  }
+  },
+  {
+    title: 'WatPlan',
+    summary: 'Degree-planning tool for University of Waterloo students',
+    githubUrl: 'https://github.com/JamesticCS/WatPlan',
+    liveUrl: 'https://watplan.app',
+  },
 ]
