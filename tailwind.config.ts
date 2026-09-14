@@ -1,21 +1,28 @@
 import type { Config } from 'tailwindcss'
 
 export default {
-  darkMode: 'class',
+  darkMode: 'media',
   content: [
     './app/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx}',
+    './content/**/*.{ts,mdx}',
+    './mdx-components.tsx',
   ],
   theme: {
     extend: {
       colors: {
-        background: '#18181b',
-        surface: '#1f1f23',
-        primary: '#10b981',
+        bg: 'var(--bg)',
+        fg: 'var(--fg)',
+        muted: 'var(--muted)',
+        accent: 'var(--accent)',
+        rule: 'var(--rule)',
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui'],
-        mono: ['JetBrains Mono', 'ui-monospace'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+      },
+      maxWidth: {
+        page: '40rem',
       },
     },
   },
