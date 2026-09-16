@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import type { Metadata, Viewport } from 'next'
 import { Source_Serif_4 } from 'next/font/google'
 import Footer from '@/components/Footer'
+import Nav from '@/components/Nav'
 import { profile } from '@/content/profile'
 
 const serif = Source_Serif_4({
@@ -48,7 +49,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={serif.variable}>
       <body className="font-serif">
-        <div className="mx-auto flex min-h-dvh max-w-page flex-col px-5 py-12 sm:px-6 sm:py-16">
+        <div className="fade-in mx-auto flex min-h-dvh max-w-page flex-col px-5 py-6 sm:px-6 sm:py-8">
+          <Nav />
           <main className="flex-1">{children}</main>
           <Footer />
         </div>
