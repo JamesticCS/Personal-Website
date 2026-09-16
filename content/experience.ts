@@ -3,6 +3,8 @@
 export type Position = {
   role: string
   organization: string
+  url?: string // organization's website
+  logo?: string // small square image in public/logos
   location?: string
   dates: string
   points: string[]
@@ -12,6 +14,8 @@ export const experience: Position[] = [
   {
     role: 'Software Developer Intern',
     organization: 'Clockwork Energy',
+    url: 'https://www.clockwork.energy/',
+    logo: '/logos/clockwork.png',
     location: 'Waterloo, ON',
     dates: 'Sept. 2025 – Apr. 2026 and Sept. – Dec. 2026',
     points: [
@@ -23,6 +27,8 @@ export const experience: Position[] = [
   {
     role: 'Data Analyst Intern',
     organization: 'Michelin',
+    url: 'https://www.michelin.ca/en',
+    logo: '/logos/michelin.png',
     location: 'Waterville, NS',
     dates: 'Apr. – Aug. 2024',
     points: [

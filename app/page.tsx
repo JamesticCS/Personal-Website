@@ -1,13 +1,12 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import Section from '@/components/Section'
-import Entry from '@/components/Entry'
 import PositionList from '@/components/PositionList'
+import ProjectList from '@/components/ProjectList'
 import { profile } from '@/content/profile'
 import { projects, otherProjects } from '@/content/projects'
 import { experience } from '@/content/experience'
 import { teaching } from '@/content/teaching'
-import { education } from '@/content/education'
 import { skills } from '@/content/skills'
 import { allMdxFiles } from '@/content/mdx'
 
@@ -52,23 +51,16 @@ export default function HomePage() {
         ))}
       </Section>
 
+      <Section id="experience" title="Experience">
+        <PositionList items={experience} />
+      </Section>
+
+      <Section id="teaching" title="Teaching">
+        <PositionList items={teaching} />
+      </Section>
+
       <Section id="projects" title="Projects">
-        <ul>
-          {projects.map((p) => (
-            <Entry key={p.title} title={p.title} date={p.date} subtitle={p.tools}>
-              <p>{p.description}</p>
-              <p className="mt-1">
-                <a href={p.githubUrl}>GitHub</a>
-                {p.demoUrl && (
-                  <>
-                    {' · '}
-                    <a href={p.demoUrl}>Demo</a>
-                  </>
-                )}
-              </p>
-            </Entry>
-          ))}
-        </ul>
+        <ProjectList items={projects} />
 
         <h3 className="mb-2 mt-8 font-semibold">Other projects</h3>
         <ul className="space-y-1">
@@ -87,26 +79,6 @@ export default function HomePage() {
         </ul>
       </Section>
 
-      <Section id="experience" title="Experience">
-        <PositionList items={experience} />
-      </Section>
-
-      <Section id="teaching" title="Teaching">
-        <PositionList items={teaching} />
-      </Section>
-
-      <Section id="education" title="Education">
-        <ul>
-          {education.map((d) => (
-            <Entry key={d.institution} title={d.institution} date={d.dates} subtitle={d.degree}>
-              {d.notes.map((note) => (
-                <p key={note}>{note}</p>
-              ))}
-            </Entry>
-          ))}
-        </ul>
-      </Section>
-
       <Section id="skills" title="Skills">
         <p>{skills.join(', ')}</p>
       </Section>
@@ -116,7 +88,7 @@ export default function HomePage() {
           <ul className="space-y-1">
             {writingPosts.map((post) => (
               <li key={post.slug}>
-                <Link href={`/blog/${post.slug}`}>{post.meta.title}</Link>{' '}
+                <Link href={`/blog/${post.slug}/`}>{post.meta.title}</Link>{' '}
                 <span className="text-muted">({post.meta.date})</span>
               </li>
             ))}
