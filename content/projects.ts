@@ -7,6 +7,7 @@ export type Project = {
   description: string
   githubUrl: string
   demoUrl?: string
+  image?: { src: string; alt: string } // thumbnail in public/projects
 }
 
 export type OtherProject = {
@@ -26,6 +27,10 @@ export const projects: Project[] = [
       'Benchmarked neural operators (FNO, DeepONet, U-Net, written from scratch in PyTorch) against validated C++ solvers on 11 PDEs, from diffusion to shocks and chaos. Found the classical solvers usually win at matched accuracy; built an ensemble-based error indicator that flags unreliable predictions and routes them to a solver.',
     githubUrl: 'https://github.com/JamesticCS/neural-operators-vs-pde-solvers',
     demoUrl: 'https://jamesticcs.github.io/neural-operators-vs-pde-solvers/',
+    image: {
+      src: '/projects/neural-operators.png',
+      alt: 'Plot from the demo: a neural network and a numerical solver both tracking a Burgers equation solution with shocks',
+    },
   },
 ]
 

@@ -11,6 +11,6 @@ export const profile = {
   lastUpdated: 'Sept. 2026',
   // Each string is one paragraph.
   about: [
-    "I'm an undergraduate in Mathematical Physics at the University of Waterloo. I'm interested in applied mathematics and scientific computing, especially fluid dynamics and numerical methods for PDEs. I'm also interested in where machine learning fits alongside classical numerical methods: when learned models can be trusted, and when a conventional solver is the better tool.",
+    "I'm interested in applied mathematics and scientific computing, and I'm currently looking for research positions.",
   ],
 }
