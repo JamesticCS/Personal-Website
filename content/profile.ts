@@ -11,6 +11,6 @@ export const profile = {
   lastUpdated: 'Sept. 2026',
   // Each string is one paragraph.
   about: [
-    "I'm interested in applied mathematics and scientific computing, and I'm currently looking for research positions.",
+    "I'm interested in applied mathematics and scientific computing. Through co-op I've worked in software development and data analysis, and now I'm looking for opportunities to do research.",
   ],
 }
