@@ -1,4 +1,4 @@
-// Updated: Sept. 16, 2026
+// Updated: Dec. 3, 2026
 
 export type Project = {
   title: string
@@ -30,6 +30,19 @@ export const projects: Project[] = [
     image: {
       src: '/projects/neural-operators.png',
       alt: 'Plot from the demo: a neural network and a numerical solver both tracking a Burgers equation solution with shocks',
+    },
+  },
+  {
+    title: 'Point Vortex Dynamics',
+    date: 'Nov. 2026',
+    tools: 'Python (NumPy, SciPy), JavaScript',
+    description:
+      'A tested Python package modelling point vortices as a Hamiltonian system in several geometries, with an interactive browser demo. Uses symplectic integration to conserve energy over long simulations where RK4 drifts, and reproduces classical vortex stability results via linear stability analysis.',
+    githubUrl: 'https://github.com/JamesticCS/point-vortices',
+    demoUrl: 'https://jamesticcs.github.io/point-vortices/',
+    image: {
+      src: '/projects/point-vortices.jpg',
+      alt: 'Simulation of a vortex pair behind a cylinder in a uniform stream, with streamlines',
     },
   },
 ]
