@@ -30,7 +30,7 @@
     "tailwindcss": "^3.4.17"
   },
   "devDependencies": {
-    "@types/node": "^24.10.1",
+    "@types/node": "^25.3.3",
     "@types/react": "^18.2.48",
     "eslint": "^9.39.1",
     "eslint-config-next": "^16.0.5",
