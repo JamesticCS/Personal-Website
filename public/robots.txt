@@ -1,6 +1,4 @@
-# Allow all crawlers
 User-agent: *
 Allow: /
 
-# Sitemap
-Sitemap: https://jesse-hines.com/sitemap.xml
+Sitemap: https://www.jessehines.ca/sitemap.xml

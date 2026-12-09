@@ -5,19 +5,19 @@ export const metadata = { title: 'Blog' }
 
 export default function BlogPage() {
   return (
-    <section className="mx-auto max-w-3xl py-10">
-      <h1 className="mb-8 text-center text-3xl font-bold">Blog</h1>
-      <ul className="flex flex-col gap-6">
+    <>
+      <h1 className="mb-6 text-3xl font-semibold">Blog</h1>
+      <ul className="space-y-5">
         {allMdxFiles.map((post) => (
-          <li key={post.slug} className="rounded-xl bg-surface p-6 shadow">
-            <Link href={`/blog/${post.slug}`}>
-              <h3 className="text-lg font-semibold text-gray-100">{post.meta.title}</h3>
+          <li key={post.slug}>
+            <Link href={`/blog/${post.slug}/`} className="font-semibold">
+              {post.meta.title}
             </Link>
-            <p className="mt-1 text-xs text-gray-400">{post.meta.date}</p>
-            <p className="mt-2 text-sm text-gray-300 line-clamp-2">{post.meta.summary}</p>
+            <p className="text-[0.95em] text-muted">{post.meta.date}</p>
+            {post.meta.summary && <p className="mt-1">{post.meta.summary}</p>}
           </li>
         ))}
       </ul>
-    </section>
+    </>
   )
 }
