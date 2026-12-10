@@ -21,7 +21,7 @@ export type OtherProject = {
 export const projects: Project[] = [
   {
     title: 'Neural Operators vs. Classical PDE Solvers',
-    date: 'Sept. 2026',
+    date: 'Oct. – Nov. 2026',
     tools: 'C++, Python (PyTorch), WebAssembly',
     description:
       'Benchmarked neural operators (FNO, DeepONet, U-Net, written from scratch in PyTorch) against validated C++ solvers on 11 PDEs, from diffusion to shocks and chaos. Found the classical solvers usually win at matched accuracy; built an ensemble-based error indicator that flags unreliable predictions and routes them to a solver.',
